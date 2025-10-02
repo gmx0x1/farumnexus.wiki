@@ -29,7 +29,7 @@
 > Sur staging j’ai repéré un comportement bizarre avec le wrapper JWT : il accepte dans certains cas des tokens construits différemment — je n’ai pas encore creusé mais je l’ai noté.
 > 
 > 
-> Le point d’auth est `/login` et la page de reverses proxy des services internes est `/services`. Je crée un ticket pour durcir `jwt.verify()`.
+> Le point d’auth est `/login` et la page de reverses proxy des services internes est `/user-service`. Je crée un ticket pour durcir `jwt.verify()`.
 > 
 
 ---
@@ -43,14 +43,14 @@
 
 **Réponse de `sysadmin_Ideaan` — 2025-07-14 09:12**
 
-> Oui, en staging on capture headers & bodies pour faciliter le dépannage — donc potentiellement, oui. On va corriger ça prochainement.
+> Oui, en staging on capture headers, il faut verifier le tokens avec l'outils de développement des navigateur avec la touche f12. — donc potentiellement, oui. On va corriger ça prochainement.
 > 
 
 ---
 
 **Indice réseau (par appliance support) :** `ops_gmx0x1` — 2025-07-14 11:07
 
-> Pour ceux qui testent localement : sur notre VM de labo j’ai accédé à l’UI du gateway via http://192.168.1.82/ (NAT/proxy), port exposé 80. En ajoutant /services on obtient la liste JSON des services internes.
+> Pour ceux qui testent localement : sur notre VM de labo j’ai accédé à l’UI de la page login via http://192.168.1.82, port exposé 80. En ajoutant /login, cependant il faut bien avoir les accès login qui sont géré via la signature token.
 > 
 > 
 > (C’est du staging, pas déployé en prod.)
