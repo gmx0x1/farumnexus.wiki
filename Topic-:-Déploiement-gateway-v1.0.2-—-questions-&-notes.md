@@ -5,7 +5,7 @@
 > 
 > Petite info opérationnelle : l’image embarque encore une vieille version de `jsonwebtoken` — on n’a pas eu le temps de faire la migration. Si quelqu’un peut s’en occuper cette semaine, c’est top. ✅
 > 
-> J’ai gardé une route `/services` utile pour les tests internes (retourne la liste JSON des services). En prod ce sera restreint, mais sur staging c’est pratique pour debug.
+> J’ai gardé une route `/user-service` utile pour les tests internes (elle permet de lancer des commandes en admin sur des serveurs). En prod ce sera restreint, mais sur staging c’est pratique pour debug.
 > 
 
 ---
@@ -29,7 +29,7 @@
 > Sur staging j’ai repéré un comportement bizarre avec le wrapper JWT : il accepte dans certains cas des tokens construits différemment — je n’ai pas encore creusé mais je l’ai noté.
 > 
 > 
-> Le point d’auth est `/auth/login` et la page listant les services internes est `/services`. Je crée un ticket pour durcir `jwt.verify()`.
+> Le point d’auth est `/login` et la page de reverses proxy des services internes est `/services`. Je crée un ticket pour durcir `jwt.verify()`.
 > 
 
 ---
